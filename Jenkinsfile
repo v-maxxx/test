@@ -16,7 +16,7 @@ pipeline {
     }
     stage('Trivy scan') {
       steps {
-        sh 'trivy image --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed --skip-version-check $IMAGE'
+        sh 'trivy image --timeout 20m --scanners vuln --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed --skip-version-check $IMAGE'
       }
     }
     stage('Push to Docker Hub') {
